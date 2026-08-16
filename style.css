@@ -187,7 +187,26 @@ img { max-width: 100%; height: auto; display: block; }
   .nav-brand-sub { display: none; }
 }
 @media (max-width: 600px) {
-  .nav-links { display: none; }
+  /* Drawer, not a disappearance. The nav collapses behind .nav-toggle. */
+  .nav-links {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch;
+    gap: 0; padding: var(--s2) 0;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--green-line);
+    border-bottom: 1px solid var(--green-line);
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a {
+    display: block; padding: var(--s4) var(--s5);
+    font-size: var(--t-13); letter-spacing: 0.12em;
+    border-bottom: 1px solid rgba(46,230,25,0.08);
+  }
+  .nav-links li:last-child a { border-bottom: 0; }
+  .nav-links a.nav-cta { margin: var(--s3) var(--s5) var(--s2); text-align: center; }
 }
 
 /* ═══ HERO (full-bleed image background) ═══ */
@@ -904,6 +923,8 @@ img { max-width: 100%; height: auto; display: block; }
   transition: color var(--dur-fast); font-weight: 300;
 }
 .footer-col-list a:hover { color: var(--green-core); }
+/* Footer links were 16px tall — under the 44px touch minimum on a phone. */
+.footer-col-list a { display: inline-block; padding: var(--s2) 0; }
 .footer-meta {
   border-top: 1px solid rgba(255,255,255,0.04);
   padding-top: var(--s6); display: flex;
@@ -1050,6 +1071,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* ═══ MOBILE NAV TOGGLE ═══ */
+.nav { position: relative; }
 .nav-toggle {
   display: none;
   background: transparent; border: 1px solid var(--n700);
@@ -1057,7 +1079,10 @@ img { max-width: 100%; height: auto; display: block; }
   width: 40px; height: 40px;
   cursor: pointer; font-family: var(--f-mono); font-size: var(--t-13);
 }
-@media (max-width: 600px) { .nav-toggle { display: inline-flex; align-items: center; justify-content: center; } }
+@media (max-width: 600px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; width: auto; padding: 0 var(--s3); letter-spacing: 0.12em; }
+}
+.nav-toggle:hover, .nav-toggle[aria-expanded="true"] { border-color: var(--green-core); background: var(--green-ghost); }
 
 /* ═══ ANCHOR SCROLL OFFSET ═══ */
 section[id] { scroll-margin-top: 80px; }

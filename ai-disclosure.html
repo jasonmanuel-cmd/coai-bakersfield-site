@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://coaibakersfield.com/assets/hero-cosmic.jpg">
 
 <link rel="icon" type="image/png" href="assets/brain-logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -68,14 +68,15 @@
 
 <header class="nav">
   <a href="index.html" class="nav-brand">
-    <img src="assets/brain-logo.png" alt="Chaotically Organized AI logo">
+    <img src="assets/brain-logo.png" alt="Chaotically Organized AI logo" width="40" height="40" fetchpriority="high">
     <div>
       <div class="nav-brand-text">COAI</div>
       <div class="nav-brand-sub">Chaotically Organized AI</div>
     </div>
   </a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">MENU</button>
   <nav>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="services.html">Services</a></li>
@@ -155,7 +156,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><img src="assets/brain-logo.png" alt="COAI"></div>
+        <div class="footer-brand"><img src="assets/brain-logo.png" alt="COAI" width="50" height="50" loading="lazy" decoding="async"></div>
         <div class="footer-brand-text">Chaotically Organized AI &mdash; call-first websites, missed-call recovery, and AI infrastructure for Bakersfield and Kern County contractors.</div>
       </div>
       <div>
@@ -201,7 +202,7 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 
 </body>
 </html>

@@ -18,6 +18,34 @@
     });
   }
 
+  /* ─── Mobile nav drawer ─── */
+  function mobileNav() {
+    var toggle = document.querySelector('.nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (!toggle || !links) return;
+
+    function setOpen(open) {
+      links.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.textContent = open ? 'CLOSE' : 'MENU';
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!links.classList.contains('open'));
+    });
+    // Tapping a destination should close the drawer behind you.
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
   /* ─── Smooth scroll for in-page anchors ─── */
   function smoothAnchors() {
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -157,6 +185,7 @@
   /* ─── Boot ─── */
   document.addEventListener('DOMContentLoaded', function () {
     setActiveNav();
+    mobileNav();
     smoothAnchors();
     roi();
     contactForm();

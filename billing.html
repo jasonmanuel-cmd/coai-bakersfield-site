@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="How COAI bills trade-contractor clients. Plain language, with the actual numbers.">
 
 <link rel="icon" type="image/png" href="assets/brain-logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -102,26 +102,18 @@
         },
         {
           "@type": "Question",
-          "name": "Why does the contractor package start at $1,997 while another page lists $1,200?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Both are starting points for different scopes. The TradeCall System — the flagship contractor package — begins at $1,997 because it includes ownership, missed-call recovery, GBP cleanup, and AI-search schema. Sovereign builds and AI automation in other scopes begin at $1,200 because they cover different work. Not a bait-and-switch — two ladders on the same wall."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Is there a client login or Stripe portal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "COAI does not currently expose a public client login or Stripe checkout. That doesn't mean one doesn't exist for an active engagement — request one when you have a signed Scope and we'll set it up same-day."
+            "text": "Yes, on request. Once your Scope is signed we can set up a hosted invoice or checkout link the same business day. We do not put a login wall in front of prospects who have not started a project."
           }
         },
         {
           "@type": "Question",
-          "name": "Is there a money-back or \"fewer missed calls\" guarantee?",
+          "name": "Is there a money-back or answered-call guarantee?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — every TradeCall build ships with a 30-day \"fewer missed calls\" guarantee. If 30 days after launch you aren't seeing measurable drops in missed calls walking, we work free until you do. The operational definition of \"measurable drop\" is written down in your signed Scope Document. Refunds for demonstrable error on our side remain separate and unconditional."
+            "text": "Yes — every TradeCall build ships with a 30-day answered-call guarantee. If 30 days after launch you aren't answering more of the calls that come in, we keep working free until you are. The day-zero baseline and the measure are written down in your signed Scope Document. Refunds for demonstrable error on our side remain separate and unconditional."
           }
         }
       ]
@@ -143,14 +135,15 @@
 
 <header class="nav">
   <a href="index.html" class="nav-brand">
-    <img src="assets/brain-logo.png" alt="Chaotically Organized AI logo">
+    <img src="assets/brain-logo.png" alt="Chaotically Organized AI logo" width="40" height="40" fetchpriority="high">
     <div>
       <div class="nav-brand-text">COAI</div>
       <div class="nav-brand-sub">Chaotically Organized AI</div>
     </div>
   </a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">MENU</button>
   <nav>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="services.html">Services</a></li>
@@ -220,23 +213,16 @@
         </div>
 
         <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <div class="faq-q"><span class="faq-q-icon">▸</span><span itemprop="name">Why does the contractor package start at $1,997 but the broader pricing page says $1,200?</span></div>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <span itemprop="text">Both are starting points, not the same scope. <strong>The TradeCall System</strong> — the flagship contractor package — begins at $1,997 because it includes ownership, missed-call recovery, GBP cleanup, and AI-search schema. Sovereign builds and AI automation in other scopes begin at $1,200 because they cover different work. They are not a bait-and-switch — they are two different ladders on the same wall.</span>
-          </div>
-        </div>
-
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
           <div class="faq-q"><span class="faq-q-icon">▸</span><span itemprop="name">Is there a client login or Stripe portal?</span></div>
           <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <span itemprop="text">COAI does not currently expose a public client login or Stripe checkout. That does not prove one does not exist for an active engagement — request one when you have a signed Scope and we'll set it up same-day.</span>
+            <span itemprop="text">Yes, on request. Once your Scope is signed we can set up a hosted invoice or checkout link the same business day. We do not put a login wall in front of prospects who have not started a project.</span>
           </div>
         </div>
 
         <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <div class="faq-q"><span class="faq-q-icon">▸</span><span itemprop="name">Is there a money-back or "fewer missed calls" guarantee?</span></div>
+          <div class="faq-q"><span class="faq-q-icon">▸</span><span itemprop="name">Is there a money-back or answered-call guarantee?</span></div>
           <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <span itemprop="text">Yes — every TradeCall build ships with a <strong>30-day "fewer missed calls" guarantee</strong>. If 30 days after launch you aren't seeing measurable drops in missed calls walking, we work free until you do. The guarantee lives inside the signed Scope Document, with the operational definition of "measurable drop" written down so nobody argues about it later. <strong>Refund due to demonstrable error on our side remains separate and unconditional.</strong></span>
+            <span itemprop="text">Yes — every TradeCall build ships with a <strong>30-day answered-call guarantee</strong>. If 30 days after launch you aren't answering more of the calls that come in, we keep working free until you are. The guarantee lives inside the signed Scope Document, with the day-zero baseline and the measure written down so nobody argues about it later. <strong>Refund due to demonstrable error on our side remains separate and unconditional.</strong></span>
           </div>
         </div>
 
@@ -263,7 +249,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><img src="assets/brain-logo.png" alt="COAI"></div>
+        <div class="footer-brand"><img src="assets/brain-logo.png" alt="COAI" width="50" height="50" loading="lazy" decoding="async"></div>
         <div class="footer-brand-text">Chaotically Organized AI — call-first websites, missed-call recovery, and AI infrastructure for Bakersfield and Kern County contractors.</div>
       </div>
       <div>
@@ -309,6 +295,6 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>
